@@ -1,5 +1,7 @@
 package com.mercaenvios.tracking.shipping.usecase;
 
+import java.time.LocalDateTime;
+
 public interface CreateCheckpointUseCase {
-    void createCheckpoint(String shippingId);
+    String createCheckpoint(Integer userId, String shippingId, LocalDateTime date);
 }
