@@ -1,4 +1,4 @@
-package com.mercaenvios.tracking.shipping.entity;
+package com.mercaenvios.tracking.shipping.domain;
 
 import java.time.LocalDateTime;
 

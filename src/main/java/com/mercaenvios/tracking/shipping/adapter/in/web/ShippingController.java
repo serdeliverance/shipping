@@ -1,15 +1,16 @@
 package com.mercaenvios.tracking.shipping.adapter.in.web;
 
-import com.mercaenvios.tracking.shipping.usecase.CreateCheckpointUseCase;
+import com.mercaenvios.tracking.shipping.domain.Shipping;
+import com.mercaenvios.tracking.shipping.application.port.in.CreateShippingUseCase;
 import io.javalin.http.Context;
 
 // TODO add functional test once the functionality is implemented
 public class ShippingController {
 
-    private final CreateCheckpointUseCase createCheckpointUseCase;
+    private final CreateShippingUseCase createShippingUseCase;
 
-    public ShippingController(CreateCheckpointUseCase createCheckpointUseCase) {
-        this.createCheckpointUseCase = createCheckpointUseCase;
+    public ShippingController(CreateShippingUseCase createShippingUseCase) {
+        this.createShippingUseCase = createShippingUseCase;
     }
 
     public void create(Context ctx) {
@@ -20,8 +21,8 @@ public class ShippingController {
                 // TODO are more validations
                 .get();
         // TODO handle business logic error
-        String shippingId = createCheckpointUseCase.createCheckpoint(createShippingDTO.userId(), createShippingDTO.description(), createShippingDTO.date());
-        var response = new CreateShippingResponseDTO(shippingId);
+        Shipping shipping = createShippingUseCase.createShipping(createShippingDTO.userId(), createShippingDTO.description(), createShippingDTO.date());
+        var response = new CreateShippingResponseDTO(shipping.id());
         ctx.json(response);
         ctx.status(201);
     }
