@@ -10,8 +10,10 @@ It also uses Clean Architecture.
 
 - Java 25
 - Javalin
+- Jooq
 - Postgres
 - Kafka
+- Hexagonal Architecture
 
 ## Endpoints
 
