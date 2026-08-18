@@ -7,6 +7,7 @@ buildscript {
 plugins {
     id 'java'
     id 'org.flywaydb.flyway' version '13.3.0'
+    id "org.jooq.jooq-codegen-gradle" version "3.21.7"
 }
 
 group = 'com.mercaenvios.tracking'
@@ -27,6 +28,11 @@ dependencies {
     implementation 'io.javalin:javalin:7.2.2'
     implementation 'org.postgresql:postgresql:42.7.13'
     implementation 'org.slf4j:slf4j-simple:2.0.17'
+    implementation 'org.jooq:jooq:3.21.7'
+    implementation 'org.jooq:jooq-meta:3.21.7'
+    implementation 'org.jooq:jooq-codegen:3.21.7'
+
+    jooqCodegen 'org.postgresql:postgresql:42.7.13'
 
     testImplementation 'org.junit.jupiter:junit-jupiter:5.7.1'
     testImplementation 'org.assertj:assertj-core:3.27.7'
@@ -46,3 +52,42 @@ flyway {
     schemas = ['public']
 }
 
+jooq {
+    configuration {
+
+        // Configure the database connection here
+        jdbc {
+            driver = "org.postgresql.Driver"
+            url = "jdbc:postgresql://localhost:45432/shippingdb"
+            user = "root"
+            password = "root"
+
+        }
+
+        generator {
+            database {
+                name = "org.jooq.meta.postgres.PostgresDatabase"
+
+                includes = ".*"
+
+                // The schema that is used locally as a source for meta information.
+                // This could be your development schema or the production schema, etc
+                // This cannot be combined with the schemata element.
+                //
+                // If left empty, jOOQ will generate all available schemata. See the
+                // manual's next section to learn how to generate several schemata
+                inputSchema = 'public'
+            }
+
+            // Generation flags: See advanced configuration properties
+            target {
+                packageName = 'com.mercaenvios.tracking.shipping'
+                directory = "${project.layout.projectDirectory}/src/main/jooq"
+            }
+        }
+    }
+}
+
+//tasks.named("compileJava") {
+//    dependsOn(tasks.named("jooqCodegen"))
+//}
