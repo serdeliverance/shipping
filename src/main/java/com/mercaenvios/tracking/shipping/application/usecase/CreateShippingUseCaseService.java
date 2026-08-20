@@ -18,7 +18,7 @@ public class CreateShippingUseCaseService implements CreateShippingUseCase {
     @Override
     public Shipping createShipping(Long userId, String description, LocalDateTime createdAt) {
         String id = UUID.randomUUID().toString();
-        shippingRepository.save(id, description, createdAt);
+        shippingRepository.save(id, userId, description, createdAt);
         return new Shipping(id, description, null, createdAt);
     }
 }

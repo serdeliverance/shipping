@@ -4,7 +4,7 @@ Shipping application that exposes endpoints for creating a shipping, registering
 
 It uses a CQRS approach, where writings and readings are decoupled.
 
-It also uses Clean Architecture.
+It also uses Hexagonal Architecture and pure Java (no frameworks)
 
 ## Libraries and components
 
@@ -13,7 +13,6 @@ It also uses Clean Architecture.
 - Jooq
 - Postgres
 - Kafka
-- Hexagonal Architecture
 
 ## Endpoints
 
